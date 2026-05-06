@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Habit Survey | Student Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Daily Habit Analysis</h2>
+        <p>Please provide honest feedback to generate your productivity dashboard.</p>
+        
+        <form action="/analyze" method="POST">
+            
+            <!-- Section 1: Academic Productivity -->
+            <fieldset>
+                <legend>Academic Habits</legend>
+                <div class="input-group">
+                    <label for="study_hours">How many hours did you study today?</label>
+                    <input type="number" id="study_hours" name="study_hours" min="0" max="24" required placeholder="Enter hours">
+                </div>
+                <div class="input-group">
+                    <label for="tasks">Main academic task completed?</label>
+                    <select id="tasks" name="tasks">
+                        <option value="exam">Exam Preparation</option>
+                        <option value="coding">Coding/Lab Work</option>
+                        <option value="reading">Reading/Research</option>
+                        <option value="assignment">Assignment Completion</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <!-- Section 2: Technological Impact -->
+            <fieldset>
+                <legend>Technology & Distraction</legend>
+                <div class="input-group">
+                    <label for="distraction">On a scale of 1-10, how much did social media distract you?</label>
+                    <input type="range" id="distraction" name="distraction" min="1" max="10" value="5">
+                    <div class="range-labels">
+                        <span>Focused</span>
+                        <span>Highly Distracted</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Did you use any "Focus Mode" or App Blockers today?</label>
+                    <div class="radio-group">
+                        <input type="radio" id="yes_focus" name="focus_mode" value="1"> <label for="yes_focus">Yes</label>
+                        <input type="radio" id="no_focus" name="focus_mode" value="0" checked> <label for="no_focus">No</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Section 3: Health & Lifestyle -->
+            <fieldset>
+                <legend>Well-being</legend>
+                <div class="input-group">
+                    <label for="sleep_hours">How many hours did you sleep last night?</label>
+                    <input type="number" id="sleep_hours" name="sleep_hours" min="0" max="24" required>
+                </div>
+                <div class="input-group">
+                    <label>Check the habits you completed today:</label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="habit" value="workout"> Workout</label>
+                        <label><input type="checkbox" name="habit" value="meditation"> Meditation</label>
+                        <label><input type="checkbox" name="habit" value="coding"> Coding Practice</label>
+                        <label><input type="checkbox" name="habit" value="reading"> Reading</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn-primary">Generate My Dashboard</button>
+        </form>
+    </div>
+</body>
+</html>

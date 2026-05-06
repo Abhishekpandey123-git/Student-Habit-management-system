@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Habit Tracker | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="full-dashboard">
+        <!-- Header Section -->
+        <header class="main-header">
+            <div class="user-info">
+                <h1>Good Evening, Student! 👋</h1>
+                <p>Stay consistent, stay focused, achieve your goals.</p>
+            </div>
+            <div class="header-right">
+                <span class="date-badge">📅 Tuesday, 5 May 2026</span>
+            </div>
+        </header>
+
+        <!-- Top Overview Statistics: Dynamically Linked -->
+        <div class="stats-row">
+            <div class="stat-card purple">
+                <div class="stat-icon">✔️</div>
+                <div><h3>Total Habits</h3><p>4</p></div>
+            </div>
+            <div class="stat-card blue">
+                <div class="stat-icon">📈</div>
+                <div><h3>Completed</h3><p>{{ completed }}</p></div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-icon">🌙</div>
+                <div><h3>Sleep</h3><p>{{ sleep }}h</p></div>
+            </div>
+            <div class="stat-card orange">
+                <div class="stat-icon">📊</div>
+                <div><h3>Success Rate</h3><p>{{ rate }}%</p></div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Content Grid -->
+        <div class="dashboard-grid">
+            
+            <!-- Column 1: Habit List (Updates based on Survey) -->
+            <div class="card habit-section">
+                <div class="card-header">
+                    <h3>Today's Habits</h3>
+                    <button class="add-btn">+ Add Habit</button>
+                </div>
+                <ul class="habit-list">
+                    <li>
+                        <label><input type="checkbox" {% if 'workout' in habits %}checked{% endif %}> 🏋️ Workout</label> 
+                        <span class="flame">12🔥</span>
+                    </li>
+                    <li>
+                        <label><input type="checkbox" {% if 'meditation' in habits %}checked{% endif %}> 🧘 Meditation</label> 
+                        <span class="flame">15🔥</span>
+                    </li>
+                    <li>
+                        <label><input type="checkbox" {% if 'coding' in habits %}checked{% endif %}> 💻 Practice Coding</label> 
+                        <span class="flame">8🔥</span>
+                    </li>
+                    <li>
+                        <label><input type="checkbox" {% if 'reading' in habits %}checked{% endif %}> 📖 Reading</label> 
+                        <span class="flame">10🔥</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Column 2: Focus Timer (Pomodoro) -->
+            <div class="card timer-section">
+                <h3>Focus Timer</h3>
+                <div class="timer-display">
+                    <svg class="progress-ring" width="200" height="200">
+                        <circle class="progress-ring__circle" stroke="#6c5ce7" stroke-width="8" fill="transparent" r="90" cx="100" cy="100"/>
+                    </svg>
+                    <div class="time-text">25:00</div>
+                </div>
+                <div class="timer-controls">
+                    <button class="ctrl-btn">Play</button>
+                    <button class="ctrl-btn">Reset</button>
+                </div>
+                <p class="tip">💡 Tip: You studied {{ study }} hours today. Keep it up!</p>
+            </div>
+
+            <!-- Column 1 Continued: Dynamic Progress Chart -->
+            <div class="card chart-section-large">
+                <h3>Efficiency Overview</h3>
+                <div class="chart-wrapper">
+                    <canvas id="habitChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Column 2 Continued: Academic Goals -->
+            <div class="card goal-section">
+                <h3>Academic Goals</h3>
+                <div class="goal-item">
+                    <span>Task Completion</span>
+                    <div class="progress-bar"><div class="fill" style="width: {{ rate }}%"></div></div>
+                </div>
+                <div class="motivation-box">
+                    <p>"Discipline is choosing between what you want now and what you want most."</p>
+                    <cite>— Abraham Lincoln</cite>
+                </div>
+            </div>
+        </div>
+
+        <footer class="dashboard-footer">
+            <a href="/" class="btn-back">← Update Daily Data</a>
+        </footer>
+    </div>
+
+    <script>
+        // Data passed from Flask to JavaScript
+        const todayPerformance = "{{ rate }}";
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('habitChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Today'],
+                    datasets: [{
+                        label: 'Efficiency %',
+                        data: [65, 72, 80, 45, 90, 55, todayPerformance], 
+                        backgroundColor: '#6c5ce7',
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, max: 100, ticks: { color: '#b2bec3' } },
+                        x: { ticks: { color: '#b2bec3' } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
